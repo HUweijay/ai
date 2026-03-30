@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>福采公館 - 傳承百年的客家芥菜美學</title>
+    <!-- 引入 Google Fonts: Noto Sans TC & Ma Shan Zheng (書法感標題) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8ca000',     /* 芥菜綠 */
+                        secondary: '#123200',   /* 深森林綠 */
+                        cream: '#fdfaf5',       /* 溫潤米色背景 */
+                    },
+                    borderRadius: {
+                        'modern': '1.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fdfaf5;
+            color: #123200;
+            overflow-x: hidden;
+        }
+        .font-brand {
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        /* 滾動平滑 */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 福菜跳動動畫預設隱藏 */
+        .fucai-float {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(20px) scale(0.5);
+        }
+        .hero-container:hover .fucai-float {
+            opacity: 1;
+            transform: translateY(-40px) scale(1.1);
+        }
+        .hero-container:hover .main-jar {
+            transform: scale(1.05) rotate(-2deg);
+        }
+        .main-jar {
+            transition: transform 0.4s ease;
+        }
+    </style>
+</head>
+<body class="selection:bg-primary selection:text-white">
+
+    <!-- 導航欄 -->
+    <nav class="fixed w-full z-50 bg-cream/80 backdrop-blur-md border-b border-primary/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-brand text-2xl">福</div>
+                <span class="text-2xl font-bold tracking-wider text-secondary">福采公館</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#story" class="hover:text-primary transition-colors">品牌故事</a>
+                <a href="#products" class="hover:text-primary transition-colors">精選農產</a>
+                <a href="#farmers" class="hover:text-primary transition-colors">在地小農</a>
+                <a href="#contact" class="px-5 py-2 bg-primary text-white rounded-full hover:bg-secondary transition-all shadow-md">立即訂購</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首屏區塊 Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="z-10">
+                <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-bold mb-4">苗栗公館・在地手工</span>
+                <h1 class="text-6xl md:text-8xl font-brand text-secondary mb-6 leading-tight">
+                    福采公館
+                </h1>
+                <p class="text-xl md:text-2xl text-secondary/80 mb-8 leading-relaxed">
+                    揉合陽光的溫度與客家的堅毅，<br>
+                    將每一片芥菜轉化為溫潤回甘的在地福氣。
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#products" class="px-8 py-4 bg-primary text-white rounded-modern text-lg font-bold shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all">
+                        開始介紹
+                    </a>
+                    <a href="#story" class="px-8 py-4 border-2 border-primary text-primary rounded-modern text-lg font-bold hover:bg-primary/5 transition-all">
+                        了解文化
+                    </a>
+                </div>
+            </div>
+
+            <!-- SVG 互動區塊 -->
+            <div class="relative hero-container cursor-pointer flex justify-center items-center">
+                <div class="absolute w-80 h-80 bg-primary/10 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10 text-center">
+                    <div class="absolute -top-16 left-1/2 -translate-x-1/2 flex gap-4">
+                        <div class="fucai-float">
+                            <svg width="60" height="60" viewBox="0 0 100 100">
+                                <path d="M50 10 Q70 30 50 90 Q30 30 50 10" fill="#8ca000" />
+                                <path d="M50 30 L50 70 M40 45 L60 45 M42 55 L58 55" stroke="white" stroke-width="2" />
+                            </svg>
+                            <span class="block text-xs font-bold text-primary">香氣</span>
+                        </div>
+                        <div class="fucai-float" style="transition-delay: 0.1s">
+                            <svg width="50" height="50" viewBox="0 0 100 100">
+                                <path d="M50 10 Q80 40 50 90 Q20 40 50 10" fill="#4d5a00" />
+                            </svg>
+                            <span class="block text-xs font-bold text-primary">日曬</span>
+                        </div>
+                    </div>
+
+                    <div class="main-jar w-64 h-80 bg-white/40 backdrop-blur-sm border-4 border-white rounded-[3rem] shadow-2xl relative overflow-hidden flex flex-col items-center justify-end p-6">
+                        <div class="absolute inset-x-0 bottom-0 h-4/5 bg-[#d4d9a1] rounded-t-full"></div>
+                        <div class="z-20 w-32 h-40 bg-white/90 rounded-xl shadow-lg flex flex-col items-center justify-center p-4 border border-primary/20">
+                            <div class="w-12 h-12 bg-primary rounded-full mb-2"></div>
+                            <div class="text-secondary font-brand text-xl">福菜</div>
+                            <div class="text-[10px] text-gray-500">GONGGUAN TAIWAN</div>
+                        </div>
+                        <div class="z-10 mt-4 text-secondary/60 text-sm font-medium">滑鼠懸停看福氣</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&q=80&w=400" alt="福菜作物" class="absolute -bottom-20 -left-20 w-80 opacity-20 rotate-12">
+    </section>
+
+    <!-- 品牌使命區塊 -->
+    <section id="story" class="py-24 bg-secondary text-cream overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="rounded-modern overflow-hidden shadow-2xl">
+                        <!-- 呈現台灣客家農村日曬福菜的情境 -->
+                        <img src="https://images.unsplash.com/photo-1592398534575-526f868019e9?auto=format&fit=crop&q=80&w=800" alt="台灣在地日曬農產">
+                    </div>
+                    <div class="absolute -bottom-10 -right-10 bg-primary p-8 rounded-modern shadow-xl max-w-xs hidden lg:block">
+                        <p class="text-lg font-medium italic">「每一口福菜，都是公館土地對我們的饋贈。」</p>
+                        <p class="mt-4 text-sm opacity-80">— 創辦人 阿添伯</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-4xl font-bold mb-8">傳承，是最好的滋味</h2>
+                    <p class="text-lg leading-relaxed mb-6 opacity-90">
+                        公館，是台灣芥菜的故鄉。我們秉持客家傳統「惜物」的精神，將冬季收穫的芥菜，經過鹽漬、日曬、入甕、倒覆等多道工序。
+                    </p>
+                    <p class="text-lg leading-relaxed mb-10 opacity-90">
+                        「福采公館」不只是一個品牌，更是對土地與職人精神的守護。我們堅持不添加防腐劑，只用時間與鹽巴，淬鍊出最真實的甘甜。
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="border-l-4 border-primary pl-4">
+                            <div class="text-3xl font-bold mb-1">100%</div>
+                            <div class="text-sm opacity-70">在地農友合作</div>
+                        </div>
+                        <div class="border-l-4 border-primary pl-4">
+                            <div class="text-3xl font-bold mb-1">120+</div>
+                            <div class="text-sm opacity-70">天自然發酵</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 產品展示區塊 -->
+    <section id="products" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-secondary mb-4">精選農產作品</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 產品卡片 1 -->
+                <div class="bg-white p-4 rounded-modern shadow-sm hover:shadow-xl transition-all group">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 relative">
+                        <!-- 模擬福菜成品圖 -->
+                        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&q=80&w=600" alt="手作陳年福菜" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-secondary text-white px-3 py-1 rounded-full text-xs">人氣推薦</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">手作陳年福菜</h3>
+                    <p class="text-gray-600 mb-4">遵循古法「倒覆」熟成，香氣濃郁，適合燉湯料理。</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-xl">NT$ 250</span>
+                        <button class="p-3 bg-cream rounded-full hover:bg-primary hover:text-white transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 產品卡片 2 -->
+                <div class="bg-white p-4 rounded-modern shadow-sm hover:shadow-xl transition-all group">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 relative">
+                        <!-- 模擬日曬梅乾菜/芥菜 -->
+                        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&q=80&w=600" alt="日曬黃金梅乾菜" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">日曬黃金梅乾菜</h3>
+                    <p class="text-gray-600 mb-4">完全日曬脫水，不含人工添加物，扣肉的最佳搭擋。</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-xl">NT$ 180</span>
+                        <button class="p-3 bg-cream rounded-full hover:bg-primary hover:text-white transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 產品卡片 3 -->
+                <div class="bg-white p-4 rounded-modern shadow-sm hover:shadow-xl transition-all group">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 relative">
+                        <!-- 模擬精緻農產包裝 -->
+                        <img src="https://images.unsplash.com/photo-1605334005556-9fb8097b692a?auto=format&fit=crop&q=80&w=600" alt="福采公館禮盒組" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">福采公館禮盒組</h3>
+                    <p class="text-gray-600 mb-4">文創包裝設計，結合三種經典醃漬品，送禮首選。</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-xl">NT$ 680</span>
+                        <button class="p-3 bg-cream rounded-full hover:bg-primary hover:text-white transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 在地小農區塊 -->
+    <section id="farmers" class="py-24 bg-primary/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-1/3">
+                    <h2 class="text-4xl font-bold text-secondary mb-6">守護土地的人</h2>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        我們與公館當地的 20 多位小農建立公平貿易合作。確保每一棵芥菜都在無毒的環境下成長，並讓農友獲得應有的尊嚴與報酬。
+                    </p>
+                    <!-- 更新為更具台灣在地面孔的農友頭像 -->
+                    <div class="flex -space-x-4">
+                        <img src="https://images.unsplash.com/photo-1627161684458-a62da5275e38?auto=format&fit=crop&q=80&w=100&h=100" class="w-14 h-14 rounded-full border-4 border-white object-cover" alt="台灣農友1">
+                        <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&q=80&w=100&h=100" class="w-14 h-14 rounded-full border-4 border-white object-cover" alt="台灣農友2">
+                        <img src="https://images.unsplash.com/photo-1628157588553-5eeea00af15c?auto=format&fit=crop&q=80&w=100&h=100" class="w-14 h-14 rounded-full border-4 border-white object-cover" alt="台灣農友3">
+                        <div class="w-14 h-14 rounded-full bg-primary border-4 border-white flex items-center justify-center text-white text-xs font-bold">+20</div>
+                    </div>
+                </div>
+                <div class="md:w-2/3 grid grid-cols-2 gap-4">
+                    <div class="rounded-modern overflow-hidden h-72 shadow-lg">
+                        <!-- 台灣在地農田景觀 -->
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=600" alt="台灣農地" class="w-full h-full object-cover">
+                    </div>
+                    <div class="rounded-modern overflow-hidden h-72 mt-8 shadow-lg">
+                        <!-- 展現在地人手作的情感 -->
+                        <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=600" alt="台灣職人手作" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-cream pt-24 pb-12 border-t border-primary/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-brand text-lg">福</div>
+                        <span class="text-2xl font-bold text-secondary">福采公館</span>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-sm">
+                        我們將傳統的客家醃漬文化，透過現代設計轉化為優雅的禮物。邀請您一起感受這份來自苗栗公館的溫暖福氣。
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">FB</a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">IG</a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">LINE</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-secondary mb-6">探索文化</h4>
+                    <ul class="space-y-4 text-gray-600">
+                        <li><a href="#" class="hover:text-primary transition-colors">福菜工藝流程</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">客家創意食譜</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">小農契作故事</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">文創產品目錄</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-secondary mb-6">聯繫我們</h4>
+                    <ul class="space-y-4 text-gray-600">
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary font-bold">A</span>
+                            <span>苗栗縣公館鄉福基村 123 號</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary font-bold">T</span>
+                            <span>(037) 123-4567</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-primary font-bold">E</span>
+                            <span>hello@fucaigongguan.tw</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 地圖模擬 -->
+            <div class="w-full h-64 bg-gray-200 rounded-modern mb-12 relative overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center text-gray-500 italic">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1200" alt="苗栗地圖" class="w-full h-full object-cover opacity-50">
+                    <div class="absolute bg-white px-6 py-3 rounded-full shadow-lg border border-primary font-bold text-secondary">
+                        📍 點擊查看前往公館的路
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+                <p>© 2024 福采公館文化創意工作室. 版權所有.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-primary">服務條款</a>
+                    <a href="#" class="hover:text-primary">隱私政策</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
